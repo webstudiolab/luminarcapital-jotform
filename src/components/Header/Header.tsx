@@ -10,6 +10,7 @@ import { useAnimate, stagger, motion } from 'framer-motion'
 import Button from '@/ui/components/Button/Button'
 import NavLink from '@/ui/components/NavLink/NavLink'
 import Burger from '@/ui/components/Burger/Burger'
+import LockIcon from '@/ui/icons/Lock'
 import { openModal } from '@/store/slices/modalSlice'
 import { IModalPayload } from '@/types'
 import { debounce } from '@/utils/debounce'
@@ -38,6 +39,8 @@ const nav = [
   },
 ]
 
+const PORTAL_URL = 'https://portal.luminarcapital.com'
+
 const staggerMenuItems = stagger(0.05, { startDelay: 0.15 })
 
 const useMenuAnimation = (isOpen: boolean) => {
@@ -45,7 +48,7 @@ const useMenuAnimation = (isOpen: boolean) => {
 
   useEffect(() => {
     animate(
-      'button',
+      'button, [data-menu-item]',
       isOpen ? { opacity: 1, y: '0rem' } : { opacity: 0, y: '5rem' },
       {
         duration: 0.3,
@@ -138,6 +141,19 @@ const Header = ({ className }: IHeader) => {
               ))}
             </motion.ul>
             <div className={styles['header-actions']}>
+              <a
+                href={PORTAL_URL}
+                data-menu-item
+                className={classNames(
+                  styles['header-portal'],
+                  styles['header-actions-item'],
+                )}
+              >
+                <span className={styles['header-portal-icon']}>
+                  <LockIcon />
+                </span>
+                Client Portal
+              </a>
               <Button
                 variant="outlined"
                 className={styles['header-actions-item']}
@@ -157,6 +173,19 @@ const Header = ({ className }: IHeader) => {
               </Button>
             </div>
           </nav>
+          <a
+            href={PORTAL_URL}
+            aria-label="Client Portal"
+            className={classNames(
+              styles['header-portal-mobile'],
+              isMenuOpen ? styles['hidden'] : null,
+            )}
+          >
+            <span className={styles['header-portal-icon']}>
+              <LockIcon />
+            </span>
+            Portal
+          </a>
           <div className={styles['header-burger']}>
             <Burger
               isActive={isMenuOpen}

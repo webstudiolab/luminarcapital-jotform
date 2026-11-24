@@ -58,7 +58,8 @@
 						}
 					
 						li,
-						button{
+						button,
+						[data-menu-item]{
 							@include minWidth($md-max + 1){
 								transform: none !important;
 								opacity: 1 !important;
@@ -103,6 +104,98 @@
 				&-item{
 						@include maxWidth($md-max){
 							width: 100%;
+						}
+				}
+		}
+	
+		&-portal{
+			position: relative;
+			display: inline-flex;
+			gap: 6rem;
+			align-items: center;
+			justify-content: center;
+			height: 42rem;
+			margin-right: 10rem;
+			padding: 0 4rem;
+			color: var(--color-primary-dark-blue);
+			font: var(--font-button-md);
+			white-space: nowrap;
+			transition: color var(--transition-duration-button) var(--transition-easing-button);
+			
+				@include minWidth($md-max + 1){
+					margin-left: 18rem;
+					
+						&::before{
+							position: absolute;
+							top: 50%;
+							left: -18rem;
+							width: 1rem;
+							height: 22rem;
+							background-color: var(--color-gray-50);
+							transform: translateY(-50%);
+							content: '';
+						}
+				}
+			
+				@include hover($md-max){
+					&:hover{
+						color: var(--color-primary-blue);
+					}
+				}
+			
+				&:active{
+					color: var(--color-primary-light-blue);
+				}
+			
+				@include maxWidth($md-max){
+					margin-right: 0;
+				}
+			
+				@include maxWidth($sm-max){
+					border-bottom: 1rem solid var(--color-gray-30);
+					border-radius: 0;
+				}
+			
+				&-icon{
+					display: inline-flex;
+					flex-shrink: 0;
+					width: 18rem;
+					height: 18rem;
+					
+						svg{
+							width: 100%;
+							height: 100%;
+						}
+				}
+			
+				&-mobile{
+					position: relative;
+					z-index: 1;
+					display: none;
+					gap: 4rem;
+					align-items: center;
+					height: 32rem;
+					margin-right: 12rem;
+					margin-left: auto;
+					padding: 0 10rem;
+					color: var(--color-primary-dark-blue);
+					font: var(--font-button-sm);
+					font-size: 13rem;
+					white-space: nowrap;
+					border: 2rem solid var(--color-primary-dark-blue);
+					border-radius: 8px;
+					
+						@include maxWidth($md-max){
+							display: inline-flex;
+						}
+					
+						&.hidden{
+							visibility: hidden;
+						}
+					
+						.header-portal-icon{
+							width: 15rem;
+							height: 15rem;
 						}
 				}
 		}
