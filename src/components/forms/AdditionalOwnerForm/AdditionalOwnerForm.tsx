@@ -92,7 +92,6 @@ const validate = (data: AdditionalOwnerData): FieldError => {
   validateOwner(data.owner, 'owner', errors)
 
   if (!data.licenceFront) errors.licenceFront = "Please upload the front of your driver's license"
-  if (!data.licenceBack) errors.licenceBack = "Please upload the back of your driver's license"
   if (!data.signatureDataUrl) errors.signature = 'Please provide your signature'
   if (!data.consentAgreed) errors.consent = 'You must agree to the terms to submit'
   return errors
@@ -254,7 +253,6 @@ const AdditionalOwnerForm: FC = () => {
       }
       const attachments = await Promise.all([
         toAttachment(data.licenceFront as File, 'Front'),
-        toAttachment(data.licenceBack as File, 'Back'),
       ])
 
       const businessName = data.legalBusinessName.trim()
@@ -335,7 +333,7 @@ const AdditionalOwnerForm: FC = () => {
 
           <h2 className={classNames(formStyles.stepTitle, styles.sectionGap)}>Driver&apos;s License</h2>
           <p className={formStyles.stepSubtitle}>
-            Please upload a clear photo or scan of the front and back of your driver&apos;s license.
+            Please upload a clear photo or scan of the front of your driver&apos;s license.
           </p>
           <div className={formStyles.row2}>
             <LicenceUpload
@@ -345,14 +343,6 @@ const AdditionalOwnerForm: FC = () => {
               busy={processing === 'front'}
               onSelect={(f) => selectLicence('front', f)}
               onRemove={() => removeLicence('front')}
-            />
-            <LicenceUpload
-              label="Back"
-              file={data.licenceBack}
-              error={errors.licenceBack}
-              busy={processing === 'back'}
-              onSelect={(f) => selectLicence('back', f)}
-              onRemove={() => removeLicence('back')}
             />
           </div>
           {fileError && (
