@@ -119,8 +119,8 @@ const Footer = ({ className }: IFooter) => {
             ensuring this website is accessible to all users, including people
             with disabilities. If you experience any accessibility barriers,
             please contact us at{' '}
-            <a href="mailto:clientsuccess@luminarcapital.com">
-              clientsuccess@luminarcapital.com
+            <a href="mailto:support@luminarcapital.com">
+              support@luminarcapital.com
             </a>{' '}
             and we will work to resolve the issue promptly.
           </p>

@@ -152,7 +152,7 @@ const Header = ({ className }: IHeader) => {
                 <span className={styles['header-portal-icon']}>
                   <LockIcon />
                 </span>
-                Client Portal
+                Portal Sign In
               </a>
               <Button
                 variant="outlined"
@@ -175,7 +175,6 @@ const Header = ({ className }: IHeader) => {
           </nav>
           <a
             href={PORTAL_URL}
-            aria-label="Client Portal"
             className={classNames(
               styles['header-portal-mobile'],
               isMenuOpen ? styles['hidden'] : null,
@@ -184,7 +183,7 @@ const Header = ({ className }: IHeader) => {
             <span className={styles['header-portal-icon']}>
               <LockIcon />
             </span>
-            Portal
+            Portal Sign In
           </a>
           <div className={styles['header-burger']}>
             <Burger
