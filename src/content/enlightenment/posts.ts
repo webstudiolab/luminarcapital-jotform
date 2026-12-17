@@ -7,7 +7,7 @@ export const LOCAL_POSTS: EnlightenmentPostInput[] = [
     slug: "a-homage-to-small-businesses",
     title: "A Homage to Small Businesses",
     excerpt:
-      "Small businesses produce over 40% of US GDP. Here is what a small rate rise really does to a $90,000 loan, and why the question of how much to borrow comes before any growth plan.",
+      "Small businesses produce over 40% of US GDP. Here is what a small rate rise really does to the cost of $90,000 in financing, and why deciding how much financing to take on comes before any growth plan.",
     date: "2026-12-17",
     modified: "2026-12-17",
     category: "Economy and cash flow",
@@ -23,7 +23,7 @@ export const LOCAL_POSTS: EnlightenmentPostInput[] = [
       },
       {
         value: "+$106.78",
-        label: "a month on a $90k loan when rates rise 2.5 points",
+        label: "a month on $90k of financing when rates rise 2.5 points",
       },
     ],
     statsNote: "Figures from the article.",

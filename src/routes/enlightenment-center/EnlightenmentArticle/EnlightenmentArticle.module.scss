@@ -272,9 +272,9 @@
 .cta{
 	position: relative;
 	display: flex;
-	gap: 30rem;
-	align-items: center;
-	justify-content: space-between;
+	flex-direction: column;
+	gap: 24rem;
+	align-items: flex-start;
 	margin-top: 56rem;
 	padding: 44rem 48rem;
 	overflow: hidden;
@@ -294,6 +294,7 @@
 		}
 
 		&-text{
+
 			h2{
 				margin-bottom: 8rem;
 				font: var(--font-heading-h3);
@@ -319,13 +320,20 @@
 		&-link{
 			display: inline-flex;
 			align-items: center;
-			height: 100%;
-			min-height: 46rem;
+			height: 42rem;
 			padding: 0 18rem;
 			font: var(--font-button-lg);
 			color: var(--color-white);
 			border: 2rem solid var(--color-white);
 			border-radius: 9px;
+			transition: color var(--transition-duration-button) var(--transition-easing-button), background-color var(--transition-duration-button) var(--transition-easing-button);
+
+				@include hover($md-max){
+					&:hover{
+						color: var(--color-primary-dark-blue);
+						background-color: var(--color-white);
+					}
+				}
 		}
 }
 
@@ -377,3 +385,11 @@
 				}
 		}
 }
+
+// The white Apply button turns brand blue on hover, the same colour as this
+// box, so it keeps a white border to stay visible.
+.cta .cta-actions .cta-apply{
+	line-height: calc(42rem - 4rem);
+	border: 2rem solid var(--color-white);
+}
+
