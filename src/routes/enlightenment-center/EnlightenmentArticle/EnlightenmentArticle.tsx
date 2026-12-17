@@ -82,7 +82,7 @@ const EnlightenmentArticle = ({ post }: { post: EnlightenmentPost }) => {
 
           <aside className={styles["cta"]}>
             <div className={styles["cta-text"]}>
-              <h2>Planning how much to borrow?</h2>
+              <h2>Are you planning how much financing to take on?</h2>
               <p>
                 See which financing option fits your cash flow, or apply in
                 minutes.
@@ -91,6 +91,7 @@ const EnlightenmentArticle = ({ post }: { post: EnlightenmentPost }) => {
             <div className={styles["cta-actions"]}>
               <Button
                 color="white"
+                className={styles['cta-apply']}
                 onClick={() =>
                   dispatch(openModal({ modal: "financing", size: "xl" }))
                 }
