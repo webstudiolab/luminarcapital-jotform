@@ -49,6 +49,17 @@ const nextConfig = {
         destination: '/?modal=partner',
         permanent: false,
       },
+      // The Learning Center was renamed the Enlightenment Center.
+      {
+        source: '/learning-center',
+        destination: '/enlightenment-center',
+        permanent: true,
+      },
+      {
+        source: '/learning-center/:slug',
+        destination: '/enlightenment-center/:slug',
+        permanent: true,
+      },
     ]
   },
   async headers() {
