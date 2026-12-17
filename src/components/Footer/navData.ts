@@ -87,6 +87,10 @@ export const navData: INavData = {
           label: 'Why Luminar',
           href: '/why-luminar',
         },
+        {
+          label: 'Enlightenment Center',
+          href: '/enlightenment-center',
+        },
       ],
     },
     {

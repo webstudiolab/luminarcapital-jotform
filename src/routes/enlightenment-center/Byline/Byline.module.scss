@@ -1,0 +1,42 @@
+@import "@/styles/global/mixins";
+@import "@/styles/library/grid/variables/grid-variables";
+
+.byline{
+	display: flex;
+	gap: 14rem;
+	align-items: center;
+	font: var(--font-body-md);
+	color: var(--color-gray-70);
+
+		&-avatar{
+			display: grid;
+			flex: none;
+			width: 40rem;
+			height: 40rem;
+			place-items: center;
+			font: var(--font-button-md);
+			color: var(--color-white);
+			background-color: var(--color-primary-dark-blue);
+			border-radius: 50%;
+		}
+
+		&-text{
+			display: flex;
+			flex-direction: column;
+			gap: 2rem;
+
+				strong{
+					font-family: var(--font-primary-semibold);
+					color: var(--color-black);
+				}
+		}
+
+		&.lg{
+			font: var(--font-body-lg);
+
+				.byline-avatar{
+					width: 48rem;
+					height: 48rem;
+				}
+		}
+}

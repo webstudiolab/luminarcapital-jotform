@@ -1,4 +1,5 @@
 import { GetServerSideProps } from 'next'
+import { LOCAL_POSTS } from '@/content/enlightenment/posts'
 
 const BASE_URL = 'https://www.luminarcapital.com'
 
@@ -8,7 +9,7 @@ const STATIC_ROUTES = [
   { path: '/partners', priority: '0.8', changefreq: 'monthly' },
   { path: '/why-luminar', priority: '0.8', changefreq: 'monthly' },
   { path: '/contact', priority: '0.6', changefreq: 'yearly' },
-  { path: '/learning-center', priority: '0.7', changefreq: 'weekly' },
+  { path: '/enlightenment-center', priority: '0.7', changefreq: 'weekly' },
 ]
 
 interface WPPost {
@@ -60,7 +61,7 @@ function generateSitemap(posts: WPPost[]): string {
     .map(
       (post) => `
   <url>
-    <loc>${BASE_URL}/learning-center/${post.slug}</loc>
+    <loc>${BASE_URL}/enlightenment-center/${post.slug}</loc>
     <lastmod>${new Date(post.modified).toISOString()}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -74,7 +75,15 @@ function generateSitemap(posts: WPPost[]): string {
 }
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
-  const posts = await fetchAllPosts()
+  const wordpress = await fetchAllPosts()
+  const slugs = new Set(wordpress.map((p) => p.slug))
+  const posts = [
+    ...wordpress,
+    ...LOCAL_POSTS.filter((p) => !slugs.has(p.slug)).map(({ slug, modified }) => ({
+      slug,
+      modified,
+    })),
+  ]
   const sitemap = generateSitemap(posts)
 
   res.setHeader('Content-Type', 'text/xml')

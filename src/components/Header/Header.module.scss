@@ -217,3 +217,73 @@
 				}
 		}
 }
+
+// Desktop nav: five links plus the portal link and two buttons must sit on
+// one line. Tighter spacing and 14rem text from 901px up; from 901px to
+// 1200px the portal link shows its icon only (the label stays readable to
+// screen readers).
+@include minWidth($md-max + 1){
+	.header-panel-logo{
+		width: 190rem;
+		height: 56rem;
+	}
+
+	.header-panel-nav{
+		gap: 20rem;
+	}
+
+	.header-navigation{
+		gap: 16rem;
+
+			a{
+				font-size: 14rem;
+				white-space: nowrap;
+			}
+	}
+
+	.header-portal{
+		margin-right: 2rem;
+		margin-left: 14rem;
+		font-size: 14rem;
+
+			&::before{
+				left: -10rem;
+			}
+	}
+
+	.header .header-actions button.header-actions-item{
+		padding: 0 16rem;
+		font-size: 14rem;
+
+			&[class*='outlined']{
+				padding: 0 14rem;
+			}
+	}
+}
+
+@media only screen and (min-width: #{$md-max + 1}) and (max-width: $lg-max){
+	.header-portal{
+		gap: 0;
+	}
+
+	.header-portal-label{
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		white-space: nowrap;
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+	}
+}
+
+
+// Above 1540px the whole site scales down (html font-size is 100vw / 2056),
+// so the text goes back to its original 15rem; spacing stays compact.
+@media only screen and (width > 1540px){
+	.header-navigation a,
+	.header-portal,
+	.header .header-actions button.header-actions-item{
+		font-size: 15rem;
+	}
+}

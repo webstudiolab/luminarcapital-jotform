@@ -34,6 +34,10 @@ const nav = [
     href: '/why-luminar',
   },
   {
+    label: 'Enlightenment Center',
+    href: '/enlightenment-center',
+  },
+  {
     label: 'Contact Us',
     href: '/contact',
   },
@@ -152,7 +156,9 @@ const Header = ({ className }: IHeader) => {
                 <span className={styles['header-portal-icon']}>
                   <LockIcon />
                 </span>
-                Portal Sign In
+                <span className={styles['header-portal-label']}>
+                  Portal Sign In
+                </span>
               </a>
               <Button
                 variant="outlined"
