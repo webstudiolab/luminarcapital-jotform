@@ -9,6 +9,13 @@
 	color: var(--color-gray-70);
 
 		&-avatar{
+			position: relative;
+			overflow: hidden;
+
+				img{
+					object-fit: cover;
+				}
+
 			display: grid;
 			flex: none;
 			width: 40rem;

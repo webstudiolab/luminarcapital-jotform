@@ -7,6 +7,8 @@ export const AUTHOR = {
   name: "Misha Mikhaylov, CFA",
   role: "CEO and Founder, Luminar Capital",
   initials: "MM",
+  // Square photo in public/authors/. Leave null to show the initials instead.
+  photo: "/authors/misha-mikhaylov.jpg" as string | null,
 };
 
 export interface EnlightenmentStat {

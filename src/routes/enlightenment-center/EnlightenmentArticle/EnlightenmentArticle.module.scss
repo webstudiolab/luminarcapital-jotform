@@ -350,6 +350,13 @@
 		}
 
 		&-avatar{
+			position: relative;
+			overflow: hidden;
+
+				img{
+					object-fit: cover;
+				}
+
 			display: grid;
 			flex: none;
 			width: 60rem;

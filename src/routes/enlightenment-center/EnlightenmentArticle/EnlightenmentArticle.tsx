@@ -91,7 +91,7 @@ const EnlightenmentArticle = ({ post }: { post: EnlightenmentPost }) => {
             <div className={styles["cta-actions"]}>
               <Button
                 color="white"
-                className={styles['cta-apply']}
+                className={styles["cta-apply"]}
                 onClick={() =>
                   dispatch(openModal({ modal: "financing", size: "xl" }))
                 }
@@ -106,7 +106,11 @@ const EnlightenmentArticle = ({ post }: { post: EnlightenmentPost }) => {
 
           <footer className={styles["end"]}>
             <span className={styles["end-avatar"]} aria-hidden="true">
-              {AUTHOR.initials}
+              {AUTHOR.photo ? (
+                <Image src={AUTHOR.photo} alt="" fill sizes="120px" />
+              ) : (
+                AUTHOR.initials
+              )}
             </span>
             <span className={styles["end-text"]}>
               <strong>{AUTHOR.name}</strong>
